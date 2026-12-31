@@ -1,0 +1,17 @@
+{
+  "name": "Sua Barbearia",
+  "short_name": "Barbearia",
+  "description": "Barbearia urbana com cortes, barba e cuidados feitos para o seu estilo.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
