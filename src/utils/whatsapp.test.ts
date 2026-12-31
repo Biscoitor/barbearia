@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SITE_CONFIG } from '../config/site';
-import { MASTER_BARBERS, SERVICES } from '../data/barbershop';
+import { MASTER_BARBERS, PRODUCTS, SERVICES } from '../data/barbershop';
 import { formatBRL } from './shopLogic';
-import { buildWhatsAppBookingUrl } from './whatsapp';
+import { buildWhatsAppBookingUrl, buildWhatsAppOrderUrl } from './whatsapp';
 
 test('generic booking opens WhatsApp with a prepared Portuguese message', () => {
   const url = new URL(buildWhatsAppBookingUrl());
@@ -37,5 +37,46 @@ test('unknown service identifiers are reported instead of sending a generic requ
   assert.throws(
     () => buildWhatsAppBookingUrl({ serviceId: 'missing-service' }),
     /Serviço de agendamento não encontrado/
+  );
+});
+
+test('product order includes quantities, line totals, subtotal, and pickup request', () => {
+  const firstProduct = PRODUCTS[0];
+  const secondProduct = PRODUCTS[1];
+  assert.ok(firstProduct);
+  assert.ok(secondProduct);
+
+  const url = new URL(
+    buildWhatsAppOrderUrl([
+      { productId: firstProduct.id, quantity: 2 },
+      { productId: secondProduct.id, quantity: 1 },
+    ])
+  );
+  const message = url.searchParams.get('text') ?? '';
+  const total = firstProduct.price * 2 + secondProduct.price;
+
+  assert.equal(url.origin, 'https://wa.me');
+  assert.equal(url.pathname, `/${SITE_CONFIG.contact.whatsapp}`);
+  assert.ok(message.includes(firstProduct.name));
+  assert.ok(message.includes(`2 x ${formatBRL(firstProduct.price)}`));
+  assert.ok(message.includes(secondProduct.name));
+  assert.ok(message.includes(`Total dos produtos: ${formatBRL(total)}`));
+  assert.match(message, /combinar a retirada/);
+});
+
+test('product order reports missing products and invalid quantities', () => {
+  const product = PRODUCTS[0];
+  assert.ok(product);
+
+  assert.throws(
+    () => buildWhatsAppOrderUrl([{ productId: 'missing-product', quantity: 1 }]),
+    /Produto do pedido não encontrado/
+  );
+  assert.throws(
+    () =>
+      buildWhatsAppOrderUrl([
+        { productId: product.id, quantity: 0 },
+      ]),
+    /Quantidade inválida/
   );
 });

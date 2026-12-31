@@ -1,9 +1,9 @@
-import { useState, type FC } from 'react';
-import { Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
-import { SITE_CONFIG } from '@/config/site';
+import type { FC } from 'react';
+import { MessageCircle, Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
 import { PRODUCTS } from '@/data/barbershop';
 import type { CartItem } from '@/types/barbershop';
 import { calculateCartSummary, formatBRL } from '@/utils/shopLogic';
+import { buildWhatsAppOrderUrl } from '@/utils/whatsapp';
 import { Button } from '@/components/ui/Button';
 import { ModalShell } from '@/components/ui/ModalShell';
 
@@ -24,13 +24,10 @@ export const CartModal: FC<CartModalProps> = ({
   onRemoveItem,
   onGoToCatalog,
 }) => {
-  const [checkoutNoticeOpen, setCheckoutNoticeOpen] = useState(false);
-
   const summary = calculateCartSummary(items, PRODUCTS);
   const productMap = new Map(PRODUCTS.map((p) => [p.id, p]));
 
   const handleClose = () => {
-    setCheckoutNoticeOpen(false);
     onClose();
   };
 
@@ -38,48 +35,9 @@ export const CartModal: FC<CartModalProps> = ({
     <ModalShell
       isOpen={isOpen}
       onClose={handleClose}
-      title={checkoutNoticeOpen ? 'AVISO SOBRE O PEDIDO' : 'CARRINHO'}
-      subtitle={
-        checkoutNoticeOpen
-          ? 'Este site é apenas uma vitrine e não processa compras.'
-          : undefined
-      }
+      title="CARRINHO"
     >
-      {checkoutNoticeOpen ? (
-        <div role="status" className="space-y-6">
-          <div className="p-5 bg-[#0E0E0E] border border-[#383838] rounded-[2px] flex items-start gap-3">
-            <ShoppingCart
-              className="w-6 h-6 text-[#B5B5B5] shrink-0 mt-0.5"
-              strokeWidth={1.75}
-            />
-            <p className="text-[15px] text-[#B5B5B5]">
-              Nenhum pedido foi enviado ou registrado, e os itens continuam no
-              carrinho deste navegador. Para comprar, entre em contato pelo{' '}
-              <a
-                href={`tel:${SITE_CONFIG.contact.phone.replace(/\D/g, '')}`}
-                className="text-[#EEEEEE] underline underline-offset-2"
-              >
-                telefone {SITE_CONFIG.contact.phone}
-              </a>{' '}
-              ou pelo{' '}
-              <a
-                href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="text-[#EEEEEE] underline underline-offset-2"
-              >
-                e-mail {SITE_CONFIG.contact.email}
-              </a>
-              .
-            </p>
-          </div>
-          <Button
-            variant="secondary"
-            onClick={() => setCheckoutNoticeOpen(false)}
-            className="w-full"
-          >
-            Voltar ao carrinho
-          </Button>
-        </div>
-      ) : items.length === 0 ? (
+      {items.length === 0 ? (
         <div className="py-6 text-center space-y-4">
           <ShoppingCart
             className="w-9 h-9 text-[#9A9A9A] mx-auto"
@@ -178,10 +136,17 @@ export const CartModal: FC<CartModalProps> = ({
 
           <Button
             variant="primary"
-            onClick={() => setCheckoutNoticeOpen(true)}
+            onClick={() =>
+              window.open(
+                buildWhatsAppOrderUrl(items),
+                '_blank',
+                'noopener,noreferrer'
+              )
+            }
             className="w-full"
           >
-            Como comprar
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            Finalizar pedido pelo WhatsApp
           </Button>
         </div>
       )}
