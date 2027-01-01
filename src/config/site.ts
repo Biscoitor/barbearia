@@ -1,15 +1,17 @@
 export const SITE_CONFIG = {
-  // Dados ilustrativos: substitua estas informações antes de apresentar o site.
-  brandName: 'Sua Barbearia',
-  shortName: 'SUA MARCA',
+  // Barbearia fictícia para demonstração: substitua pelos dados reais do cliente.
+  // Ao publicar para um cliente, deixe demoNotice vazio ('') para ocultar o aviso.
+  demoNotice: 'Site de demonstração. Nome, equipe, preços e endereço são fictícios.' as string,
+  brandName: 'Barbearia Cobogó',
+  shortName: 'COBOGÓ',
   subtitle: 'BARBEARIA',
   tagline: 'Estilo. Caráter. Presença.',
   description:
     'Barbearia urbana com cortes, barba e cuidados feitos para o seu estilo.',
   address: {
-    street: 'Rua Exemplo, 123',
-    streetWithDistrict: 'Rua Exemplo, 123 — Seu bairro',
-    cityState: 'Sua cidade, UF',
+    street: 'Rua das Tesouras, 100',
+    streetWithDistrict: 'Rua das Tesouras, 100 — Centro',
+    cityState: 'Vila Modelo, SP',
     zipCode: 'CEP 00000-000',
   },
   hours: {
@@ -20,7 +22,9 @@ export const SITE_CONFIG = {
   contact: {
     phone: '(99) 9999-9999',
     email: 'contato@exemplo.com.br',
-    whatsapp: '559999999999',
+    // Número do cliente: 55 + DDD + número, só dígitos. Vazio (demonstração), o WhatsApp
+    // abre com a mensagem pronta e a pessoa escolhe o contato.
+    whatsapp: '',
   },
   social: {
     // Substitua pelos links reais da barbearia antes do deploy definitivo.

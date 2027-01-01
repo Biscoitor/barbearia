@@ -1,6 +1,6 @@
 {
-  "name": "Sua Barbearia",
-  "short_name": "Barbearia",
+  "name": "Barbearia Cobogó",
+  "short_name": "Cobogó",
   "description": "Barbearia urbana com cortes, barba e cuidados feitos para o seu estilo.",
   "start_url": "./",
   "display": "standalone",

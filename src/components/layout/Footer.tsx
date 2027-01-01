@@ -86,6 +86,11 @@ export const Footer: FC<FooterProps> = ({ onNavigate }) => {
               © {currentYear} {SITE_CONFIG.brandName}. Todos os direitos
               reservados.
             </p>
+            {SITE_CONFIG.demoNotice && (
+              <p className="text-[13px] text-[#9A9A9A]">
+                {SITE_CONFIG.demoNotice}
+              </p>
+            )}
           </div>
         </div>
       </div>
