@@ -22,9 +22,9 @@ export const SITE_CONFIG = {
   contact: {
     phone: '(99) 9999-9999',
     email: 'contato@exemplo.com.br',
-    // Número do cliente: 55 + DDD + número, só dígitos. Vazio (demonstração), o WhatsApp
-    // abre com a mensagem pronta e a pessoa escolhe o contato.
-    whatsapp: '',
+    // 55 + DDD + número, só dígitos. Na demonstração é o do vendedor; troque pelo do cliente.
+    // Vazio, o WhatsApp pede para a pessoa escolher o contato.
+    whatsapp: '5599985297332',
   },
   social: {
     // Substitua pelos links reais da barbearia antes do deploy definitivo.
