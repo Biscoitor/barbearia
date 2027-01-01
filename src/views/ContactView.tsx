@@ -145,8 +145,7 @@ export const ContactView: FC<ContactViewProps> = ({
               </div>
 
               <p className="mt-5 text-[15px] leading-relaxed text-[#B5B5B5]">
-                Ao continuar, o WhatsApp abre com uma mensagem pronta para a{' '}
-                {SITE_CONFIG.brandName}. {BOOKING.cardText}
+                {BOOKING.cardText}
               </p>
               <Button
                 variant="primary"

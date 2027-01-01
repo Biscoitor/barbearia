@@ -16,7 +16,7 @@ funcionamento e contato também devem ser fáceis de encontrar.
 - Preservar a identidade urbana escura da marca.
 - Manter a experiência responsiva, especialmente em dispositivos móveis, e
 acessível por teclado e leitores de tela.
-- O agendamento abre o WhatsApp com uma mensagem pré-preenchida; a solicitação
+- O pedido de horário (serviço, barbeiro, dia e hora) abre o WhatsApp com uma mensagem pré-preenchida; a solicitação
 só é enviada quando a pessoa a confirma no WhatsApp. O site não confirma
 horários nem processa compras. O carrinho fica apenas neste navegador.
 - O contato é feito por WhatsApp, telefone ou mapa.

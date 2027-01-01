@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { MessageCircle } from 'lucide-react';
+import { BOOKING } from '@/config/booking';
 import { SITE_CONFIG } from '@/config/site';
 import { MASTER_BARBERS } from '@/data/barbershop';
 import { Button } from '@/components/ui/Button';
@@ -60,10 +61,10 @@ export const AboutModal: FC<AboutModalProps> = ({
                     onClose();
                     onBookWithBarberViaWhatsApp(barber.id);
                   }}
-                  aria-label={`Falar com ${barber.name} pelo WhatsApp`}
+                  aria-label={`${BOOKING.short}: ${barber.name}`}
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp · {barber.name.split(' ')[0]}
+                  {BOOKING.short} com {barber.name.split(' ')[0]}
                 </Button>
               </div>
             ))}

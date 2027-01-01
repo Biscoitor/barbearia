@@ -101,13 +101,13 @@ export const SearchModal: FC<SearchModalProps> = ({
                           handleClose();
                           onBookViaWhatsApp(service.id);
                         }}
-                        aria-label={`${BOOKING.short}: ${service.name}, pelo WhatsApp`}
+                        aria-label={`${BOOKING.short}: ${service.name}`}
                       >
                         <MessageCircle
                           className="h-4 w-4"
                           aria-hidden="true"
                         />
-                        WhatsApp
+                        {BOOKING.itemCta}
                       </Button>
                     </li>
                   ))}

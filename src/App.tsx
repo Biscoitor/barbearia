@@ -20,6 +20,7 @@ import { MobileDock } from '@/components/layout/MobileDock';
 import { CartModal } from '@/components/modals/CartModal';
 import { SearchModal } from '@/components/modals/SearchModal';
 import { AboutModal } from '@/components/modals/AboutModal';
+import { BookingModal } from '@/components/modals/BookingModal';
 import { HomeView } from '@/views/HomeView';
 import { CatalogView } from '@/views/CatalogView';
 import { ContactView } from '@/views/ContactView';
@@ -75,6 +76,10 @@ export default function App() {
   );
   const [cartModalOpen, setCartModalOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
+  const [booking, setBooking] = useState<{
+    serviceId?: string;
+    barberId?: string;
+  } | null>(null);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
 
   useEffect(() => {
@@ -149,11 +154,18 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleBookViaWhatsApp = (
+  const handleBook = (
     serviceId?: string,
     barberId?: string
   ) => {
-    const url = buildWhatsAppBookingUrl({ serviceId, barberId });
+    const walkIn = SITE_CONFIG.serviceMode === 'ordem-de-chegada';
+    if (!walkIn && !SITE_CONFIG.bookingUrl) {
+      setBooking({ serviceId, barberId });
+      return;
+    }
+    const url =
+      (!walkIn && SITE_CONFIG.bookingUrl) ||
+      buildWhatsAppBookingUrl({ serviceId, barberId });
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -184,12 +196,12 @@ export default function App() {
       <main key={activeNav} className="page-transition flex-1 pb-28 md:pb-0">
         {showingHome && (
           <HomeView
-            onBookViaWhatsApp={() => handleBookViaWhatsApp()}
+            onBookViaWhatsApp={() => handleBook()}
             onBrowseServices={() => handleNavigate('catalogo')}
             onBrowseProducts={handleBrowseProducts}
             onSelectCategory={handleSelectServiceCard}
             onBookServiceViaWhatsApp={(serviceId) =>
-              handleBookViaWhatsApp(serviceId)
+              handleBook(serviceId)
             }
             onAddToCart={handleAddToCart}
             onOpenAboutModal={() => setAboutModalOpen(true)}
@@ -200,7 +212,7 @@ export default function App() {
           <CatalogView
             activeFilter={catalogFilter}
             onChangeFilter={setCatalogFilter}
-            onBookViaWhatsApp={(serviceId) => handleBookViaWhatsApp(serviceId)}
+            onBookViaWhatsApp={(serviceId) => handleBook(serviceId)}
             onAddToCart={handleAddToCart}
             onBackHome={() => handleNavigate('inicio')}
           />
@@ -208,7 +220,7 @@ export default function App() {
 
         {activeNav === 'contato' && (
           <ContactView
-            onBookViaWhatsApp={() => handleBookViaWhatsApp()}
+            onBookViaWhatsApp={() => handleBook()}
             onBackHome={() => handleNavigate('inicio')}
           />
         )}
@@ -219,7 +231,7 @@ export default function App() {
         activeNav={activeNav}
         activeFilter={catalogFilter}
         onNavigate={handleNavigate}
-        onBookViaWhatsApp={() => handleBookViaWhatsApp()}
+        onBookViaWhatsApp={() => handleBook()}
         onBrowseProducts={handleBrowseProducts}
       />
 
@@ -237,18 +249,26 @@ export default function App() {
       <SearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}
-        onBookViaWhatsApp={(serviceId) => handleBookViaWhatsApp(serviceId)}
+        onBookViaWhatsApp={(serviceId) => handleBook(serviceId)}
         onAddToCart={(productId) => {
           handleAddToCart(productId);
           setCartModalOpen(true);
         }}
       />
 
+      {booking && (
+        <BookingModal
+          initialServiceId={booking.serviceId}
+          initialBarberId={booking.barberId}
+          onClose={() => setBooking(null)}
+        />
+      )}
+
       <AboutModal
         isOpen={aboutModalOpen}
         onClose={() => setAboutModalOpen(false)}
         onBookWithBarberViaWhatsApp={(barberId) =>
-          handleBookViaWhatsApp(undefined, barberId)
+          handleBook(undefined, barberId)
         }
       />
     </div>

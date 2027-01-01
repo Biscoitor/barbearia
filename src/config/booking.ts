@@ -7,27 +7,33 @@ export const BOOKING = WALK_IN
   ? {
       cta: 'Chamar no WhatsApp',
       short: 'Chamar',
+      itemCta: 'WhatsApp',
       notice: 'Atendimento por ordem de chegada',
       contactTitle: 'CONTATO',
       cardTitle: 'FALE COM A GENTE',
-      cardText: 'Por lá, você tira dúvidas e pergunta como está o movimento.',
+      cardText: 'Chame no WhatsApp para tirar dúvidas e perguntar como está o movimento.',
       nextStep: 'É só chegar. Se quiser, pergunte antes como está o movimento.',
     }
   : {
-      cta: 'Agendar pelo WhatsApp',
+      cta: 'Agendar horário',
       short: 'Agendar',
+      itemCta: 'Agendar',
       notice: '',
       contactTitle: 'CONTATO E AGENDAMENTOS',
       cardTitle: 'AGENDAR UM HORÁRIO',
-      cardText: 'Por lá, vocês combinam o serviço e o melhor horário.',
+      cardText: 'Escolha o serviço, o dia e o horário. O pedido vai pelo WhatsApp e a barbearia confirma por lá.',
       nextStep: 'Escolha o serviço e o horário que combinam com você.',
     };
 
 export function buildBookingMessage(
   details: string,
-  walkIn: boolean = WALK_IN
+  walkIn: boolean = WALK_IN,
+  when = ''
 ): string {
   const intro = `Olá! Vim pelo site da ${SITE_CONFIG.brandName} e gostaria de`;
+  if (when && !walkIn) {
+    return `${intro} agendar ${details || 'um horário'}, ${when}. Esse horário está livre?`;
+  }
   return walkIn
     ? `${intro} ser atendido${details ? `: ${details}` : ''}. Como está o movimento agora?`
     : `${intro} agendar ${details || 'um horário'}. Pode me informar os horários disponíveis?`;

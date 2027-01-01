@@ -10,6 +10,23 @@ export const SITE_CONFIG = {
     'Barbearia urbana com cortes, barba e cuidados feitos para o seu estilo.',
   // 'agendamento' ou 'ordem-de-chegada': muda os botões, os avisos e a mensagem do WhatsApp.
   serviceMode: 'agendamento' as 'agendamento' | 'ordem-de-chegada',
+  // Se o cliente já usa um aplicativo de agenda, cole o link aqui: os botões abrem ele.
+  bookingUrl: '' as string,
+  // Horários oferecidos no pedido de horário. Mantenha igual ao texto de `hours`.
+  // Para pausa de almoço, use dois períodos: [['09:00', '12:00'], ['14:00', '19:00']].
+  schedule: {
+    slotMinutes: 30,
+    daysAhead: 14,
+    weekly: {
+      0: [], // domingo
+      1: [['09:00', '19:00']],
+      2: [['09:00', '19:00']],
+      3: [['09:00', '19:00']],
+      4: [['09:00', '19:00']],
+      5: [['09:00', '19:00']],
+      6: [['09:00', '19:00']],
+    } as Record<number, [string, string][]>,
+  },
   address: {
     street: 'Rua das Tesouras, 100',
     streetWithDistrict: 'Rua das Tesouras, 100 — Centro',

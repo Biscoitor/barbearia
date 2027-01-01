@@ -7,11 +7,14 @@ import { formatBRL } from './shopLogic';
 interface WhatsAppBookingOptions {
   serviceId?: string;
   barberId?: string;
+  /** Dia e horário pedidos, já escritos por extenso. */
+  when?: string;
 }
 
 export function buildWhatsAppBookingUrl({
   serviceId,
   barberId,
+  when,
 }: WhatsAppBookingOptions = {}): string {
   const service = serviceId
     ? SERVICES.find((item) => item.id === serviceId)
@@ -35,7 +38,11 @@ export function buildWhatsAppBookingUrl({
   const appointmentDetails = [serviceDetails, barberDetails]
     .filter(Boolean)
     .join(' ');
-  const message = buildBookingMessage(appointmentDetails);
+  const message = buildBookingMessage(
+    appointmentDetails,
+    undefined,
+    when
+  );
 
   return `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
