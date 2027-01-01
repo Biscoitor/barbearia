@@ -36,6 +36,16 @@ export function formatDay(day: Date): string {
   return `${weekday}, ${day.getDate()}/${day.getMonth() + 1}`;
 }
 
+/** Dia no formato usado pela agenda: 2027-01-09. */
+export function toDayKey(day: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`;
+}
+
+export function fromDayKey(key: string): Date {
+  return new Date(`${key}T00:00:00`);
+}
+
 function toMinutes(time: string): number {
   const [hours = 0, minutes = 0] = time.split(':').map(Number);
   return hours * 60 + minutes;

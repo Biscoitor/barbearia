@@ -21,7 +21,9 @@ export const BOOKING = WALK_IN
       notice: '',
       contactTitle: 'CONTATO E AGENDAMENTOS',
       cardTitle: 'AGENDAR UM HORÁRIO',
-      cardText: 'Escolha o serviço, o dia e o horário. O pedido vai pelo WhatsApp e a barbearia confirma por lá.',
+      cardText: SITE_CONFIG.calendarApiUrl
+        ? 'Escolha o serviço, o dia e um horário livre. Ele entra direto na agenda do barbeiro.'
+        : 'Escolha o serviço, o dia e o horário. O pedido vai pelo WhatsApp e a barbearia confirma por lá.',
       nextStep: 'Escolha o serviço e o horário que combinam com você.',
     };
 

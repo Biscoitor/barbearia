@@ -20,6 +20,8 @@ acessível por teclado e leitores de tela.
 só é enviada quando a pessoa a confirma no WhatsApp. O site não confirma
 horários nem processa compras. O carrinho fica apenas neste navegador.
 - O contato é feito por WhatsApp, telefone ou mapa.
+- Com `calendarApiUrl` preenchido, o site marca direto no Google Agenda do
+  barbeiro (ver `google-agenda/COMO-INSTALAR.md`) e só confirma quando a agenda responde.
 - `serviceMode` em `src/config/site.ts` define agendamento ou ordem de chegada.
 - Não afirmar que uma reserva foi confirmada, uma compra processada ou uma
 mensagem enviada pelo site.

@@ -12,6 +12,10 @@ export const SITE_CONFIG = {
   serviceMode: 'agendamento' as 'agendamento' | 'ordem-de-chegada',
   // Se o cliente já usa um aplicativo de agenda, cole o link aqui: os botões abrem ele.
   bookingUrl: '' as string,
+  // Link do Apps Script (google-agenda/COMO-INSTALAR.md). Preenchido, o site marca direto
+  // no Google Agenda do barbeiro. Vazio, o pedido vai pelo WhatsApp.
+  calendarApiUrl:
+    'https://script.google.com/macros/s/AKfycbwys4QO_Xl7_CaqV3f5LnVFLGQpwrpG19_3Kl55Zn_1-8tqAusbyWK3lRaDN_kJXrWOcA/exec' as string,
   // Horários oferecidos no pedido de horário. Mantenha igual ao texto de `hours`.
   // Para pausa de almoço, use dois períodos: [['09:00', '12:00'], ['14:00', '19:00']].
   schedule: {
