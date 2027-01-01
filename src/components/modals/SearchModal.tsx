@@ -1,5 +1,6 @@
 import { useState, type FC } from 'react';
 import { MessageCircle, Search } from 'lucide-react';
+import { BOOKING } from '@/config/booking';
 import { SITE_CONFIG } from '@/config/site';
 import { PRODUCTS, SERVICES } from '@/data/barbershop';
 import { filterCatalog, formatBRL } from '@/utils/shopLogic';
@@ -68,7 +69,7 @@ export const SearchModal: FC<SearchModalProps> = ({
               Nenhum resultado encontrado para &ldquo;{query}&rdquo;.
             </p>
             <p className="mt-1 text-[14px] text-[#9A9A9A]">
-              Tente buscar por corte, barba, ritual ou pomada.
+              Tente buscar por corte, barba, combo ou pomada.
             </p>
           </div>
         ) : (
@@ -100,7 +101,7 @@ export const SearchModal: FC<SearchModalProps> = ({
                           handleClose();
                           onBookViaWhatsApp(service.id);
                         }}
-                        aria-label={`Agendar ${service.name} pelo WhatsApp`}
+                        aria-label={`${BOOKING.short}: ${service.name}, pelo WhatsApp`}
                       >
                         <MessageCircle
                           className="h-4 w-4"

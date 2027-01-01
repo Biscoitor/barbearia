@@ -7,6 +7,7 @@ import {
   UserRound,
   type LucideIcon,
 } from 'lucide-react';
+import { BOOKING } from '@/config/booking';
 import type { CatalogFilter, NavSection } from '@/types/barbershop';
 
 interface MobileDockProps {
@@ -80,7 +81,7 @@ export const MobileDock: FC<MobileDockProps> = ({
         type="button"
         onClick={onBookViaWhatsApp}
         className="dock-booking"
-        aria-label="Agendar pelo WhatsApp"
+        aria-label={BOOKING.cta}
       >
         <span className="dock-booking__icon">
           <MessageCircle
@@ -89,7 +90,7 @@ export const MobileDock: FC<MobileDockProps> = ({
             aria-hidden="true"
           />
         </span>
-        <span>Agendar</span>
+        <span>{BOOKING.short}</span>
       </button>
 
       {items.slice(2).map(({ label, icon: Icon, active, onClick }) => (

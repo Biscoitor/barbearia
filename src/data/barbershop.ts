@@ -26,15 +26,15 @@ export const SERVICE_CARDS: ServiceHighlightCard[] = [
   {
     id: 'card-barba',
     category: 'barba',
-    titleLines: ['DESIGN', 'DE BARBA'],
-    ariaLabel: 'Explorar Design de Barba no catálogo',
+    titleLines: ['BARBA E', 'PIGMENTAÇÃO'],
+    ariaLabel: 'Explorar Barba e Pigmentação no catálogo',
     imageAlt: 'Barba cheia esculpida com linhas precisas em fotografia monocromática',
   },
   {
     id: 'card-cuidados',
     category: 'cuidados',
-    titleLines: ['CUIDADO', 'COMPLETO'],
-    ariaLabel: 'Explorar Cuidado Completo no catálogo',
+    titleLines: ['COMBOS', 'E CUIDADOS'],
+    ariaLabel: 'Explorar Combos e Cuidados no catálogo',
     imageAlt: 'Cadeira clássica de barbearia em couro preto sob iluminação dramática',
   },
 ];
@@ -42,84 +42,84 @@ export const SERVICE_CARDS: ServiceHighlightCard[] = [
 export const SERVICES: BarberService[] = [
   {
     id: 'srv-corte-bronx',
-    name: 'Corte Clássico',
+    name: 'Corte Social',
     category: 'cortes',
-    durationMinutes: 45,
-    price: 85,
+    durationMinutes: 40,
+    price: 30,
     description:
-      'Corte personalizado na tesoura e máquina com lavagem revigorante e finalização matte.',
+      'Corte na tesoura e na máquina, com acabamento no pezinho.',
   },
   {
     id: 'srv-skin-fade',
-    name: 'Skin Fade Urbano',
+    name: 'Degradê',
     category: 'cortes',
-    durationMinutes: 50,
-    price: 95,
+    durationMinutes: 45,
+    price: 35,
     description:
-      'Degradê zerado na navalha com transição milimétrica e acabamento geométrico.',
+      'Degradê baixo, médio ou alto, com acabamento na navalha.',
   },
   {
     id: 'srv-corte-maquina',
     name: 'Corte na Máquina',
     category: 'cortes',
     durationMinutes: 30,
-    price: 60,
+    price: 30,
     description:
-      'Execução ágil e uniforme com até dois pentes, pezinho na navalha e lavagem.',
+      'Corte rápido e uniforme, com pezinho na navalha.',
   },
   {
     id: 'srv-design-barba',
-    name: 'Design de Barba',
+    name: 'Barba',
     category: 'barba',
-    durationMinutes: 35,
-    price: 70,
+    durationMinutes: 30,
+    price: 25,
     description:
-      'Modelagem estrutural, toalha quente aromática, navalha de precisão e óleo hidratante.',
+      'Barba alinhada na máquina e na navalha, do jeito que você gosta.',
   },
   {
     id: 'srv-barba-tradicional',
-    name: 'Barbear Tradicional',
+    name: 'Barba na Navalha',
     category: 'barba',
     durationMinutes: 40,
-    price: 75,
+    price: 30,
     description:
-      'Ritual clássico de barbear rente com espuma aquecida, duas passagens de navalha e loção calmante.',
+      'Barba feita na navalha com toalha quente e loção.',
   },
   {
     id: 'srv-camuflagem',
-    name: 'Camuflagem de Fios',
+    name: 'Pigmentação',
     category: 'barba',
     durationMinutes: 30,
-    price: 65,
+    price: 30,
     description:
-      'Tonalização natural para barba ou cabelo que suaviza fios brancos sem aspecto artificial.',
+      'Pigmentação na barba ou no cabelo para cobrir falhas e fios brancos.',
   },
   {
     id: 'srv-combo-bronx',
-    name: 'Combo Corte + Barba',
+    name: 'Corte + Barba',
     category: 'cuidados',
     durationMinutes: 75,
-    price: 140,
+    price: 50,
     description:
-      'Experiência completa unindo corte sob medida, design de barba com toalha quente e finalização.',
+      'Corte e barba no mesmo atendimento, com toalha quente e finalização.',
   },
   {
     id: 'srv-detox-facial',
-    name: 'Cuidado Facial Carvão',
+    name: 'Limpeza de Pele',
     category: 'cuidados',
     durationMinutes: 35,
-    price: 80,
+    price: 40,
     description:
-      'Esfoliação urbana, vapor de ozônio, máscara purificante de carvão ativado e hidratação.',
+      'Esfoliação, máscara de carvão ativado e hidratação.',
   },
   {
     id: 'srv-ritual-executivo',
-    name: 'Ritual Executivo',
+    name: 'Corte + Barba + Sobrancelha',
     category: 'cuidados',
-    durationMinutes: 100,
-    price: 195,
+    durationMinutes: 90,
+    price: 60,
     description:
-      'Corte, barba tradicional, tratamento facial de carvão ativado e massagem craniana.',
+      'O visual completo: corte, barba e sobrancelha alinhados.',
   },
 ];
 
@@ -129,7 +129,7 @@ export const PRODUCTS: GroomingProduct[] = [
     name: 'Pomada Matte',
     category: 'produtos',
     volume: '90g',
-    price: 68,
+    price: 35,
     description:
       'Fixação alta com efeito seco natural e textura remodelável ao longo do dia.',
     imageKey: 'matte-pomade',
@@ -140,7 +140,7 @@ export const PRODUCTS: GroomingProduct[] = [
     name: 'Óleo de Barba Cedro & Pimenta',
     category: 'produtos',
     volume: '30ml',
-    price: 74,
+    price: 30,
     description:
       'Blend de óleos vegetais prensados a frio que amacia fios grossos e nutre a pele.',
     imageKey: 'beard-oil',
@@ -152,7 +152,7 @@ export const PRODUCTS: GroomingProduct[] = [
     name: 'Balm Modelador',
     category: 'produtos',
     volume: '100ml',
-    price: 62,
+    price: 28,
     description:
       'Controle leve de frizz e alinhamento disciplinado sem deixar resíduos oleosos.',
     imageKey: 'beard-balm',
@@ -164,7 +164,7 @@ export const PRODUCTS: GroomingProduct[] = [
     name: 'Shampoo Detox Carvão Ativado',
     category: 'produtos',
     volume: '250ml',
-    price: 58,
+    price: 25,
     description:
       'Limpeza profunda para cabelo e barba que remove impurezas urbanas e oleosidade.',
     imageKey: 'charcoal-shampoo',
@@ -179,28 +179,28 @@ export const MASTER_BARBERS: MasterBarber[] = [
     name: 'Lucas Ferreira',
     role: 'Barbeiro Mestre & Fundador',
     experienceYears: 12,
-    specialty: 'Skin fade geométrico e cortes clássicos na tesoura',
+    specialty: 'Degradê e corte social na tesoura',
   },
   {
     id: 'brb-rafael',
     name: 'Rafael Duarte',
     role: 'Especialista em Barba',
     experienceYears: 9,
-    specialty: 'Escultura de barba cheia e barbear tradicional na navalha',
+    specialty: 'Barba cheia e barba na navalha',
   },
   {
     id: 'brb-thiago',
     name: 'Thiago Nogueira',
     role: 'Barbeiro Sênior',
     experienceYears: 8,
-    specialty: 'Cortes texturizados urbanos e visagismo masculino',
+    specialty: 'Cortes modernos e degradê',
   },
   {
     id: 'brb-marcelo',
     name: 'Marcelo Costa',
-    role: 'Especialista em Cuidado Completo',
+    role: 'Especialista em Combos',
     experienceYears: 7,
-    specialty: 'Ritual executivo, toalha quente e tratamentos faciais',
+    specialty: 'Corte, barba e sobrancelha no mesmo atendimento',
   },
 ];
 
@@ -214,7 +214,7 @@ export const STATISTICS: BrandStatistic[] = [
 export const CATEGORY_LABELS: Record<CatalogFilter, string> = {
   todos: 'Todos',
   cortes: 'Cortes Masculinos',
-  barba: 'Design de Barba',
-  cuidados: 'Cuidado Completo',
+  barba: 'Barba e Pigmentação',
+  cuidados: 'Combos e Cuidados',
   produtos: 'Produtos',
 };

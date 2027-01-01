@@ -66,15 +66,3 @@ export interface CartSummary {
   totalItems: number;
   subtotal: number;
 }
-
-export interface ContactFormInput {
-  name: string;
-  email: string;
-  message: string;
-}
-
-export interface ContactValidationErrors {
-  name?: string;
-  email?: string;
-  message?: string;
-}

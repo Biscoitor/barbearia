@@ -7,6 +7,7 @@ import {
   Plus,
   ShoppingCart,
 } from 'lucide-react';
+import { BOOKING } from '@/config/booking';
 import { PRODUCT_IMAGES } from '@/assets/images';
 import { CATEGORY_LABELS, PRODUCTS, SERVICES } from '@/data/barbershop';
 import type { CatalogFilter } from '@/types/barbershop';
@@ -171,7 +172,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
                       variant="primary"
                       compact
                       onClick={() => onBookViaWhatsApp(service.id)}
-                      aria-label={`Agendar ${service.name} pelo WhatsApp`}
+                      aria-label={`${BOOKING.short}: ${service.name}, pelo WhatsApp`}
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       WhatsApp

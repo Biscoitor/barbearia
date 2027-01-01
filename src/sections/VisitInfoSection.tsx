@@ -7,6 +7,7 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react';
+import { BOOKING, MAP_URL, PHONE_URL } from '@/config/booking';
 import { SITE_CONFIG } from '@/config/site';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Button } from '@/components/ui/Button';
@@ -20,10 +21,6 @@ export const VisitInfoSection: FC<VisitInfoSectionProps> = ({
 }) => {
   const headingRef = useScrollReveal<HTMLDivElement>();
   const detailsRef = useScrollReveal<HTMLDivElement>();
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${SITE_CONFIG.brandName}, ${SITE_CONFIG.address.streetWithDistrict}, ${SITE_CONFIG.address.cityState}`
-  )}`;
-  const phoneUrl = `tel:+55${SITE_CONFIG.contact.phone.replace(/\D/g, '')}`;
 
   return (
     <section
@@ -65,7 +62,7 @@ export const VisitInfoSection: FC<VisitInfoSectionProps> = ({
               {SITE_CONFIG.address.cityState} · {SITE_CONFIG.address.zipCode}
             </p>
             <a
-              href={mapUrl}
+              href={MAP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-10 items-center gap-1.5 text-[13px] font-semibold text-[#F06A5B] hover:text-white"
@@ -87,7 +84,7 @@ export const VisitInfoSection: FC<VisitInfoSectionProps> = ({
               {SITE_CONFIG.hours.closed}
             </p>
             <a
-              href={phoneUrl}
+              href={PHONE_URL}
               className="mt-4 inline-flex min-h-10 items-center gap-1.5 text-[13px] font-semibold text-[#F06A5B] hover:text-white"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -104,7 +101,7 @@ export const VisitInfoSection: FC<VisitInfoSectionProps> = ({
               Próximo passo
             </h3>
             <p className="mt-1 text-[15px] leading-[1.5] text-[#B5B5B5]">
-              Escolha o serviço e o horário que combinam com você.
+              {BOOKING.nextStep}
             </p>
             <Button
               variant="secondary"
@@ -112,7 +109,7 @@ export const VisitInfoSection: FC<VisitInfoSectionProps> = ({
               onClick={onBookViaWhatsApp}
               className="mt-3 rounded-full"
             >
-              Agendar pelo WhatsApp
+              {BOOKING.cta}
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
             </Button>
           </article>

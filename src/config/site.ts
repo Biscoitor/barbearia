@@ -8,6 +8,8 @@ export const SITE_CONFIG = {
   tagline: 'Estilo. Caráter. Presença.',
   description:
     'Barbearia urbana com cortes, barba e cuidados feitos para o seu estilo.',
+  // 'agendamento' ou 'ordem-de-chegada': muda os botões, os avisos e a mensagem do WhatsApp.
+  serviceMode: 'agendamento' as 'agendamento' | 'ordem-de-chegada',
   address: {
     street: 'Rua das Tesouras, 100',
     streetWithDistrict: 'Rua das Tesouras, 100 — Centro',
@@ -21,7 +23,6 @@ export const SITE_CONFIG = {
   },
   contact: {
     phone: '(99) 9999-9999',
-    email: 'contato@exemplo.com.br',
     // 55 + DDD + número, só dígitos. Na demonstração é o do vendedor; troque pelo do cliente.
     // Vazio, o WhatsApp pede para a pessoa escolher o contato.
     whatsapp: '5599985297332',

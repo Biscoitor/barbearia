@@ -33,7 +33,7 @@ export const AboutModal: FC<AboutModalProps> = ({
 
         <div>
           <h3 className="font-heading font-bold uppercase text-[20px] text-[#EEEEEE] mb-4">
-            MESTRES EM DESTAQUE
+            NOSSA EQUIPE
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {MASTER_BARBERS.map((barber) => (
@@ -60,7 +60,7 @@ export const AboutModal: FC<AboutModalProps> = ({
                     onClose();
                     onBookWithBarberViaWhatsApp(barber.id);
                   }}
-                  aria-label={`Agendar com ${barber.name} pelo WhatsApp`}
+                  aria-label={`Falar com ${barber.name} pelo WhatsApp`}
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp · {barber.name.split(' ')[0]}

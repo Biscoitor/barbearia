@@ -6,6 +6,10 @@ import productMattePomade from './product-matte-pomade.webp';
 import productBeardOil from './product-beard-oil.webp';
 import productBeardBalm from './product-beard-balm.webp';
 import productCharcoalShampoo from './product-charcoal-shampoo.webp';
+import galleryDegrade from './gallery-degrade.webp';
+import galleryBarba from './gallery-barba.webp';
+import galleryCorteBarba from './gallery-corte-barba.webp';
+import galleryAmbiente from './gallery-ambiente.webp';
 import type { ProductImageKey, ServiceCategory } from '@/types/barbershop';
 
 export const HERO_MEDIA = {
@@ -30,3 +34,11 @@ export const PRODUCT_IMAGES: Record<ProductImageKey, string> = {
   'beard-balm': productBeardBalm,
   'charcoal-shampoo': productCharcoalShampoo,
 };
+
+// Troque pelas fotos do cliente. Com a lista vazia, a galeria não aparece.
+export const GALLERY_IMAGES: { src: string; alt: string; label: string }[] = [
+  { src: galleryDegrade, alt: 'Homem de perfil com corte degradê', label: 'Degradê' },
+  { src: galleryBarba, alt: 'Barba cheia alinhada vista de perto', label: 'Barba alinhada' },
+  { src: galleryCorteBarba, alt: 'Homem com corte social e barba feita', label: 'Corte + barba' },
+  { src: galleryAmbiente, alt: 'Cadeiras e espelhos da barbearia', label: 'Nosso espaço' },
+];

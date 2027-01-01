@@ -1,6 +1,7 @@
 import { ArrowUpRight, Clock3, Sparkles } from 'lucide-react';
 import type { FC } from 'react';
 import { SERVICE_CARD_IMAGES } from '@/assets/images';
+import { BOOKING } from '@/config/booking';
 import { SERVICES } from '@/data/barbershop';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { formatBRL } from '@/utils/shopLogic';
@@ -29,7 +30,7 @@ export const SignatureComboSection: FC<SignatureComboSectionProps> = ({
         >
           <img
             src={SERVICE_CARD_IMAGES.cuidados}
-            alt="Ambiente de barbearia preparado para um ritual de corte e barba"
+            alt="Ambiente de barbearia preparado para corte e barba"
             loading="lazy"
             decoding="async"
             className="photo absolute inset-0 -z-10 object-[68%_48%] transition-transform duration-700 group-hover:scale-[1.04]"
@@ -40,7 +41,7 @@ export const SignatureComboSection: FC<SignatureComboSectionProps> = ({
           <div className="flex min-h-[310px] flex-col items-start justify-center p-6 sm:p-9 md:min-h-[360px] md:p-12">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E15A4D]/40 bg-[#841F22]/55 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFD3CC] backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              O ritual completo
+              Combo da casa
             </span>
             <h2
               id="combo-heading"
@@ -57,7 +58,7 @@ export const SignatureComboSection: FC<SignatureComboSectionProps> = ({
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4">
               <div>
                 <span className="block text-[11px] font-semibold uppercase tracking-wider text-white/60">
-                  Investimento
+                  Valor
                 </span>
                 <span className="font-heading text-[26px] font-bold tabular-nums text-white">
                   {formatBRL(combo.price)}
@@ -72,7 +73,7 @@ export const SignatureComboSection: FC<SignatureComboSectionProps> = ({
                 onClick={() => onBookServiceViaWhatsApp(combo.id)}
                 className="ml-auto w-full sm:ml-0 sm:w-auto"
               >
-                Agendar pelo WhatsApp
+                {BOOKING.cta}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>

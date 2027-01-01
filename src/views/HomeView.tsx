@@ -3,6 +3,7 @@ import type { ServiceCategory } from '@/types/barbershop';
 import { HeroSection } from '@/sections/HeroSection';
 import { CategoryRailSection } from '@/sections/CategoryRailSection';
 import { ServicesSection } from '@/sections/ServicesSection';
+import { GallerySection } from '@/sections/GallerySection';
 import { SignatureComboSection } from '@/sections/SignatureComboSection';
 import { FeaturedProductsSection } from '@/sections/FeaturedProductsSection';
 import { AboutSection } from '@/sections/AboutSection';
@@ -15,7 +16,6 @@ interface HomeViewProps {
   onSelectCategory: (category: ServiceCategory) => void;
   onBookServiceViaWhatsApp: (serviceId: string) => void;
   onAddToCart: (productId: string) => void;
-  onOpenSearch: () => void;
   onOpenAboutModal: () => void;
 }
 
@@ -26,7 +26,6 @@ export const HomeView: FC<HomeViewProps> = ({
   onSelectCategory,
   onBookServiceViaWhatsApp,
   onAddToCart,
-  onOpenSearch,
   onOpenAboutModal,
 }) => {
   return (
@@ -34,13 +33,13 @@ export const HomeView: FC<HomeViewProps> = ({
       <HeroSection
         onBookViaWhatsApp={onBookViaWhatsApp}
         onBrowseServices={onBrowseServices}
-        onOpenSearch={onOpenSearch}
       />
       <CategoryRailSection onSelectCategory={onSelectCategory} />
       <ServicesSection
         onSelectCategory={onSelectCategory}
         onBrowseAll={onBrowseServices}
       />
+      <GallerySection />
       <SignatureComboSection
         onBookServiceViaWhatsApp={onBookServiceViaWhatsApp}
       />

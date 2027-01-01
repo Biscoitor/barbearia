@@ -1,4 +1,5 @@
 import { MASTER_BARBERS, PRODUCTS, SERVICES } from '../data/barbershop';
+import { buildBookingMessage } from '../config/booking';
 import { SITE_CONFIG } from '../config/site';
 import type { CartItem } from '../types/barbershop';
 import { formatBRL } from './shopLogic';
@@ -34,10 +35,7 @@ export function buildWhatsAppBookingUrl({
   const appointmentDetails = [serviceDetails, barberDetails]
     .filter(Boolean)
     .join(' ');
-  const request = appointmentDetails || 'um horário';
-  const message =
-    `Olá! Vim pelo site da ${SITE_CONFIG.brandName} e gostaria de agendar ${request}. ` +
-    'Pode me informar os horários disponíveis?';
+  const message = buildBookingMessage(appointmentDetails);
 
   return `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }

@@ -6,10 +6,8 @@ import {
   calculateCartSummary,
   filterCatalog,
   formatBRL,
-  hasValidationErrors,
   removeFromCart,
   updateCartQuantity,
-  validateContactForm,
 } from './shopLogic';
 
 test('cart add, quantity increment/decrement, remove, and subtotal math', () => {
@@ -22,7 +20,7 @@ test('cart add, quantity increment/decrement, remove, and subtotal math', () => 
   cart = addToCart(cart, 'prd-oleo-barba');
   const summary = calculateCartSummary(cart, PRODUCTS);
   assert.equal(summary.totalItems, 3);
-  assert.equal(summary.subtotal, 68 * 2 + 74);
+  assert.equal(summary.subtotal, 35 * 2 + 30);
 
   cart = updateCartQuantity(cart, 'prd-pomada-matte', -1);
   assert.equal(calculateCartSummary(cart, PRODUCTS).totalItems, 2);
@@ -33,25 +31,6 @@ test('cart add, quantity increment/decrement, remove, and subtotal math', () => 
   cart = removeFromCart(cart, 'prd-oleo-barba');
   assert.equal(cart.length, 0);
   assert.equal(calculateCartSummary(cart, PRODUCTS).subtotal, 0);
-});
-
-test('contact form validation checks name, email format, and message length', () => {
-  const invalid = validateContactForm({
-    name: 'J',
-    email: 'invalid-email',
-    message: 'Oi',
-  });
-  assert.equal(hasValidationErrors(invalid), true);
-  assert.ok(invalid.name);
-  assert.ok(invalid.email);
-  assert.ok(invalid.message);
-
-  const valid = validateContactForm({
-    name: 'Carlos Silva',
-    email: 'carlos@example.com',
-    message: 'Gostaria de informações sobre pacotes mensais.',
-  });
-  assert.equal(hasValidationErrors(valid), false);
 });
 
 test('catalog filter handles categories and search queries accurately', () => {

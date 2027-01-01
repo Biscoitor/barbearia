@@ -1,19 +1,18 @@
 import { useState, type FC } from 'react';
-import { ArrowRight, MapPin, MessageCircle, Search } from 'lucide-react';
+import { ArrowRight, Clock3, MapPin, MessageCircle, Users } from 'lucide-react';
 import { HERO_MEDIA } from '@/assets/images';
+import { BOOKING, MAP_URL } from '@/config/booking';
 import { SITE_CONFIG } from '@/config/site';
 import { Button } from '@/components/ui/Button';
 
 interface HeroSectionProps {
   onBookViaWhatsApp: () => void;
   onBrowseServices: () => void;
-  onOpenSearch: () => void;
 }
 
 export const HeroSection: FC<HeroSectionProps> = ({
   onBookViaWhatsApp,
   onBrowseServices,
-  onOpenSearch,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -69,7 +68,7 @@ export const HeroSection: FC<HeroSectionProps> = ({
                 onClick={onBookViaWhatsApp}
                 className="w-full rounded-full px-7 sm:w-auto"
               >
-                Agendar pelo WhatsApp
+                {BOOKING.cta}
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
               </Button>
               <button
@@ -77,28 +76,32 @@ export const HeroSection: FC<HeroSectionProps> = ({
                 onClick={onBrowseServices}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white/85 transition-colors hover:text-white"
               >
-                Explorar serviços
+                Ver serviços e preços
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              aria-label="Buscar serviços e produtos"
-              className="hero-search mt-6 flex min-h-[54px] w-full max-w-[480px] items-center gap-3 rounded-full border border-white/15 bg-[#111]/75 px-4 text-left text-[13px] text-white/55 shadow-[0_8px_32px_rgba(0,0,0,0.3)] backdrop-blur-md transition-colors hover:border-[#B83B3E] hover:text-white/80 sm:mt-8 sm:px-5 sm:text-[14px]"
-            >
-              <Search className="h-5 w-5 shrink-0 text-[#F06A5B]" aria-hidden="true" />
-              <span className="flex-1">Buscar corte, barba ou produto...</span>
-              <span className="hidden rounded-full border border-white/10 px-2 py-0.5 text-[10px] sm:block">
-                BUSCAR
-              </span>
-            </button>
-
-            <p className="mt-4 flex items-center gap-2 text-[12px] font-medium text-white/65">
-              <MapPin className="h-4 w-4 text-[#F06A5B]" aria-hidden="true" />
-              {SITE_CONFIG.address.streetWithDistrict}
-            </p>
+            <div className="mt-6 flex flex-col gap-3 text-[14px] font-medium text-white/80 sm:mt-8">
+              {BOOKING.notice && (
+                <p className="flex items-center gap-2 font-semibold text-white">
+                  <Users className="h-4 w-4 text-[#F06A5B]" aria-hidden="true" />
+                  {BOOKING.notice}
+                </p>
+              )}
+              <p className="flex items-center gap-2">
+                <Clock3 className="h-4 w-4 text-[#F06A5B]" aria-hidden="true" />
+                {SITE_CONFIG.hours.openShort}
+              </p>
+              <a
+                href={MAP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 underline decoration-white/30 underline-offset-4 hover:text-white"
+              >
+                <MapPin className="h-4 w-4 text-[#F06A5B]" aria-hidden="true" />
+                {SITE_CONFIG.address.streetWithDistrict}
+              </a>
+            </div>
           </div>
         </div>
       </div>

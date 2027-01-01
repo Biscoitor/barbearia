@@ -192,7 +192,6 @@ export default function App() {
               handleBookViaWhatsApp(serviceId)
             }
             onAddToCart={handleAddToCart}
-            onOpenSearch={() => setSearchModalOpen(true)}
             onOpenAboutModal={() => setAboutModalOpen(true)}
           />
         )}

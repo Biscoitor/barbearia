@@ -27,8 +27,8 @@ const CATEGORIES: {
   },
   {
     id: 'cuidados',
-    label: 'Rituais',
-    description: 'Cuidado completo',
+    label: 'Combos',
+    description: 'Corte e barba juntos',
     icon: Sparkles,
   },
 ];

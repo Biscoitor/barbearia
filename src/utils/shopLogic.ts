@@ -3,16 +3,12 @@ import type {
   CartItem,
   CartSummary,
   CatalogFilter,
-  ContactFormInput,
-  ContactValidationErrors,
   GroomingProduct,
 } from '../types/barbershop';
 
 export type {
   CartItem,
   CartSummary,
-  ContactFormInput,
-  ContactValidationErrors,
 };
 
 export function formatBRL(value: number): string {
@@ -70,33 +66,6 @@ export function calculateCartSummary(
   }
 
   return { totalItems, subtotal };
-}
-
-export function hasValidationErrors(
-  errors: ContactValidationErrors
-): boolean {
-  return Object.values(errors).some((msg) => Boolean(msg));
-}
-
-export function validateContactForm(
-  input: ContactFormInput
-): ContactValidationErrors {
-  const errors: ContactValidationErrors = {};
-
-  if (input.name.trim().length < 2) {
-    errors.name = 'Informe seu nome.';
-  }
-
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(input.email.trim())) {
-    errors.email = 'Informe um e-mail válido.';
-  }
-
-  if (input.message.trim().length < 10) {
-    errors.message = 'Escreva uma mensagem com pelo menos 10 caracteres.';
-  }
-
-  return errors;
 }
 
 export function filterCatalog(

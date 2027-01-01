@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { buildBookingMessage } from '../config/booking';
 import { SITE_CONFIG } from '../config/site';
 import { MASTER_BARBERS, PRODUCTS, SERVICES } from '../data/barbershop';
 import { formatBRL } from './shopLogic';
@@ -24,6 +25,14 @@ test('service booking includes the selected service, price, and duration', () =>
   assert.ok(message.includes(service.name));
   assert.ok(message.includes(formatBRL(service.price)));
   assert.ok(message.includes('75 min'));
+});
+
+test('walk-in mode asks about the queue instead of booking a time', () => {
+  const message = buildBookingMessage('o serviço *Degradê*', true);
+
+  assert.match(message, /Degradê/);
+  assert.match(message, /Como está o movimento agora/);
+  assert.doesNotMatch(message, /agendar|horários/);
 });
 
 test('barber booking includes the selected barber', () => {
